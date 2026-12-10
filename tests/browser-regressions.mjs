@@ -1,7 +1,4 @@
 import assert from 'node:assert/strict'
-import { checkAion2Checklist } from './aion2-checklist-browser.mjs'
-import { checkAion2Content } from './aion2-content-browser.mjs'
-import { checkAion2Safety } from './aion2-checklist-safety-browser.mjs'
 import { checkWorldClock } from './world-clock-browser.mjs'
 import { checkTextLineSort } from './text-line-sort-browser.mjs'
 import { checkFractionCalculator } from './fraction-calculator-browser.mjs'
@@ -55,6 +52,29 @@ await viewport(1280)
 await navigate('/')
 await evaluate('localStorage.clear()')
 await navigate('/')
+
+const retiredPath = '/tools/aion2-checklist'
+const retiredStorage = {
+  'poketsuru-aion2-checklist-v1': '{"legacy":"checklist"}',
+  'poketsuru-aion2-content-v1': '{"legacy":"content"}',
+}
+await evaluate(`Object.entries(${JSON.stringify(retiredStorage)}).forEach(([key, value]) => localStorage.setItem(key,value))`)
+assert.equal(await evaluate("!!document.querySelector('[data-tool-id=aion2-checklist]')"), false)
+assert.equal(await evaluate("[...document.querySelectorAll('.category-filter')].some(button => button.textContent === 'AION2')"), false)
+const sitemap = await evaluate("(async()=>await (await fetch('/sitemap.xml')).text())()")
+assert.ok(!sitemap.includes(retiredPath))
+for (const pathname of [retiredPath, retiredPath + '/', retiredPath.toUpperCase()]) {
+  await navigate(pathname)
+  assert.equal(await evaluate("document.querySelector('.not-found-panel h1')?.textContent"), 'このページは見つかりませんでした')
+  assert.equal(await evaluate("!!document.querySelector('.tool-navigation')"), false)
+}
+await click('.not-found-panel a[href="/"]')
+assert.equal(await evaluate('location.pathname'), '/')
+assert.deepEqual(
+  await evaluate(`Object.fromEntries(Object.keys(${JSON.stringify(retiredStorage)}).map(key => [key,localStorage.getItem(key)]))`),
+  retiredStorage,
+)
+console.log('PASS: retired checklist absent from home and sitemap, old URLs show Not Found, stored records unchanged')
 let routeChecks = 0
 for (const tool of tools) {
   for (const pathname of [tool.path, `${tool.path}/`, tool.path.toUpperCase(), `${tool.path.toUpperCase()}/`]) {
@@ -180,8 +200,5 @@ await checkColorConverter()
 await checkFractionCalculator()
 await checkWorldClock()
 await checkTextLineSort()
-await checkAion2Checklist()
-await checkAion2Content()
-await checkAion2Safety()
 finish()
 console.log(`PASS: ${mobileChecks} light/dark mobile layout checks; no runtime exceptions/unexpected requests`)
