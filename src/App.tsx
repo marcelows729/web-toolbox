@@ -47,6 +47,9 @@ const AgeCalculator = lazy(() => import('./tools/age-calculator/AgeCalculator'))
 const SequenceGenerator = lazy(() => import('./tools/sequence-generator/SequenceGenerator'))
 const RandomGrouping = lazy(() => import('./tools/random-grouping/RandomGrouping'))
 
+const CsvTsvConverter = lazy(() => import('./tools/csv-tsv-converter/CsvTsvConverter'))
+const WorkHoursCalculator = lazy(() => import('./tools/work-hours-calculator/WorkHoursCalculator'))
+
 type ThemeMode = 'light' | 'dark'
 
 const THEME_STORAGE_KEY = 'poketsuru-theme'
@@ -148,6 +151,8 @@ function App() {
           <Route path="/tools/age-calculator" element={<AgeCalculator />} />
           <Route path="/tools/sequence-generator" element={<SequenceGenerator />} />
           <Route path="/tools/random-grouping" element={<RandomGrouping />} />
+          <Route path="/tools/csv-tsv-converter" element={<CsvTsvConverter />} />
+          <Route path="/tools/work-hours-calculator" element={<WorkHoursCalculator />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

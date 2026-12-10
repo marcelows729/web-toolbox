@@ -1,6 +1,8 @@
 import type { Tool } from '../types/tool'
 
 export const tools: Tool[] = [
+  { id: 'csv-tsv-converter', name: 'CSV・TSV変換', description: '表データのカンマ区切りとタブ区切りを相互に変換します。', category: 'text', keywords: ['csv', 'tsv', 'カンマ区切り', 'タブ区切り', '表データ', '表計算', 'ファイル形式', 'Excel', '区切り文字', '変換'], path: '/tools/csv-tsv-converter', relatedTools: ['text-formatter', 'sql-in-generator'] },
+  { id: 'work-hours-calculator', name: '勤務時間計算', description: '開始・終了時刻から休憩分を引き、実働時間を計算します。日付をまたぐ勤務にも対応します。', category: 'datetime', keywords: ['勤務時間', '実働時間', '労働時間', '勤怠', 'シフト', '休憩', '出勤', '退勤', '夜勤', '小数時間', 'work hours', 'timesheet'], path: '/tools/work-hours-calculator', relatedTools: ['duration-calculator', 'unit-converter'] },
   { id: 'world-clock', name: '世界時計', description: '東京・UTCと海外の都市の現在時刻、日付・曜日・時差を比較します。', category: 'datetime', keywords: ['日付・時間', '世界時計', '時差', '時計', '現在時刻', '夏時間', '東京', 'UTC', 'ニューヨーク', 'ロサンゼルス', 'ロンドン', 'パリ', 'シドニー', '海外', '連絡', 'ゲーム', 'world clock', 'timezone', 'time zone'], path: '/tools/world-clock', relatedTools: ['timestamp-converter', 'date-calculator'] },
   { id: 'fraction-calculator', name: '分数計算', description: '2つの分数を足す・引く・掛ける・割る。約分した答えを正確に求めます。', category: 'general', keywords: ['分数', '約分', '帯分数', '通分', '分子', '分母', '足し算', '引き算', '掛け算', '割り算', '算数', '学習', 'ぶんすう', 'fraction', 'calculator'], path: '/tools/fraction-calculator', relatedTools: ['percentage-calculator', 'aspect-ratio'] },
   { id: 'color-converter', name: 'カラーコード変換', description: 'HEX・RGB・HSLを相互変換し、色見本を確認できます。', category: 'general', keywords: ['カラーコード', 'カラー', '色', '色変換', '色見本', 'hex', 'rgb', 'hsl', 'color', 'colour', 'convert', '16進数'], path: '/tools/color-converter' },

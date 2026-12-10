@@ -67,7 +67,7 @@
 レジストリから生成しています。ツール追加時は `node scripts/sync-catalogue.mjs`、確認は `node scripts/sync-catalogue.mjs --check` を実行してください。サイトマップも同時に更新します。
 
 <!-- public-tools:start -->
-公開ツール：40件。現在ツールが登録されているカテゴリ：5種類。
+公開ツール：42件。現在ツールが登録されているカテゴリ：5種類。
 
 ### 開発
 
@@ -82,6 +82,7 @@
 
 ### テキスト・変換
 
+- [CSV・TSV変換](https://poketsuru.com/tools/csv-tsv-converter)
 - [英数字の全角・半角変換](https://poketsuru.com/tools/width-converter)
 - [文字列の一括置換](https://poketsuru.com/tools/text-replace)
 - [テキスト整形](https://poketsuru.com/tools/text-formatter)
@@ -91,6 +92,7 @@
 
 ### 日時
 
+- [勤務時間計算](https://poketsuru.com/tools/work-hours-calculator)
 - [世界時計](https://poketsuru.com/tools/world-clock)
 - [経過年月・年齢計算](https://poketsuru.com/tools/age-calculator)
 - [日付・日数計算](https://poketsuru.com/tools/date-calculator)

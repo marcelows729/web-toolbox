@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { checkUtilityBatch } from './utility-batch-browser.mjs'
 import { checkWorldClock } from './world-clock-browser.mjs'
 import { checkTextLineSort } from './text-line-sort-browser.mjs'
 import { checkFractionCalculator } from './fraction-calculator-browser.mjs'
@@ -200,5 +201,6 @@ await checkColorConverter()
 await checkFractionCalculator()
 await checkWorldClock()
 await checkTextLineSort()
+await checkUtilityBatch()
 finish()
 console.log(`PASS: ${mobileChecks} light/dark mobile layout checks; no runtime exceptions/unexpected requests`)

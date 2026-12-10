@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test tests/additional-tools.test.mjs",
+    "test": "node --test tests/additional-tools.test.mjs tests/utility-batch.test.mjs",
     "preview": "vite preview",
     "test:browser": "node tests/browser-regressions.mjs"
   },
